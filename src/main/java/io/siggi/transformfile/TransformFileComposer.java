@@ -121,7 +121,13 @@ public class TransformFileComposer implements Closeable {
                     double percentComplete = ((double) (composer.filePointer * 1000L / composer.fileLength)) / 10.0;
                     System.out.println("Progress: " + Util.sizeToHumanReadable(composer.filePointer) + " / " + Util.sizeToHumanReadable(composer.fileLength) + " (" + percentComplete + "%)");
                     System.out.println("Filepointer: " + Util.sizeToHumanReadable(composer.filePointer) + " (" + composer.filePointer + ")");
-                    for (int i = 0; i < composer.originFiles.length; i++) {
+                    int filePointerStart = 0;
+                    int filePointerEnd = composer.originFiles.length;
+                    if (likeConcatenation) {
+                        filePointerStart = Math.max(filePointerStart, composer.lastIndex - 3);
+                        filePointerEnd = Math.min(filePointerEnd, composer.lastIndex + 2);
+                    }
+                    for (int i = filePointerStart; i < filePointerEnd; i++) {
                         System.out.println("Filepointer " + (i + 1) + ": " + Util.sizeToHumanReadable(composer.highByte[i]) + " (" + composer.highByte[i] + ")");
                     }
                     System.out.println("Dest-only: " + Util.sizeToHumanReadable(composer.destXfrPointer) + " (" + composer.destXfrPointer + ")");
