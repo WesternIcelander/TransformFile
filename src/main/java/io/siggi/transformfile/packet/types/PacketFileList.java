@@ -38,7 +38,7 @@ public final class PacketFileList implements Packet {
 
     @Override
     public void write(OutputStream out, int protocolVersion) throws IOException {
-        out.write(fileList.size());
+        Util.writeVarInt(out, fileList.size());
         for (String file : fileList) {
             Util.writeString(out, file);
         }
