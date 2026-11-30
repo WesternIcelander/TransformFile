@@ -360,7 +360,7 @@ public class TransformFile extends InputStream {
                     continue;
             }
             DataChunk chunk = ((PacketDataChunk) packet).getDataChunk();
-            if (chunk.transformedOffset <= offset && chunk.transformedOffset + chunk.length < offset) {
+            if (chunk.transformedOffset <= offset && offset < chunk.transformedOffset + chunk.length) {
                 closeAllRads();
                 currentInput = getStream(chunk);
                 currentInput.skip(offset - chunk.transformedOffset);
