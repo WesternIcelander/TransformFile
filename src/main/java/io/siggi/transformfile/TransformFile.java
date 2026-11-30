@@ -317,7 +317,7 @@ public class TransformFile extends InputStream {
                 case CLOSE_FILE: {
                     int fileIndex = ((PacketCloseFile) packet).getFileIndex();
                     if (fileIndex < 1) break;
-                    if (rads[fileIndex] == null && rads[fileIndex].isCloseable()) {
+                    if (rads[fileIndex] != null && rads[fileIndex].isCloseable()) {
                         try {
                             rads[fileIndex].close();
                         } catch (IOException e) {
